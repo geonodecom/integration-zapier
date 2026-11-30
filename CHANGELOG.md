@@ -4,6 +4,10 @@ All notable changes to the Zapier integration will be documented in this file. E
 
 The format is inspired by Keep a Changelog.
 
+## [Unreleased]
+
+- **Find Job by ID** shows a dropdown of recent jobs for the chosen job type in the **Job ID** field, as Zapier's check D004 recommends. You can still map an ID from an earlier step. Changing **Job type** refreshes the list.
+
 ## [1.1.2] - 2026-11-27
 
 - **Find Job by ID** encodes the Job ID before putting it into the request path. Before, a value like `../webhooks` resolved to `/v1/webhooks`, and an ID with `?`, `#` or `/` broke the request. Real job IDs are UUIDs and are sent unchanged.
