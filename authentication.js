@@ -16,7 +16,7 @@ module.exports = {
       required: true,
       default: DEFAULT_BASE_URL,
       helpText:
-        'Leave the default unless Geonode support asks you to change it. Your key is sent only to https addresses on geonode.io.',
+        'Leave the default unless Geonode support asks you to change it. Your key is sent only to https addresses on geonode.io. See the [API docs](https://docs.geonode.com/docs/scraper-api).',
     },
     {
       key: 'apiKey',

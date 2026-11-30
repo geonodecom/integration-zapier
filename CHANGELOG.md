@@ -6,6 +6,7 @@ The format is inspired by Keep a Changelog.
 
 ## [Unreleased]
 
+- The **Base URL** help text in the connection dialog links to the Geonode API docs.
 - **Find Job by ID** shows a dropdown of recent jobs for the chosen job type in the **Job ID** field, as Zapier's check D004 recommends. You can still map an ID from an earlier step. Changing **Job type** refreshes the list.
 - The app sets `cleanInputData: false`, as Zapier's check D028 recommends, so Zapier no longer strips empty fields before the code runs. Requests to the API are unchanged: the code already drops empty values. Blank rows in **URLs** and **Output formats** are dropped too, so an empty row no longer reaches the API as an empty URL.
 
