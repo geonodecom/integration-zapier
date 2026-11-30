@@ -4,6 +4,10 @@ All notable changes to the Zapier integration will be documented in this file. E
 
 The format is inspired by Keep a Changelog.
 
+## [Unreleased]
+
+- The **Base URL** help text in the connection dialog links to the Geonode API docs.
+
 ## [1.1.2] - 2026-11-27
 
 - **Find Job by ID** encodes the Job ID before putting it into the request path. Before, a value like `../webhooks` resolved to `/v1/webhooks`, and an ID with `?`, `#` or `/` broke the request. Real job IDs are UUIDs and are sent unchanged.
