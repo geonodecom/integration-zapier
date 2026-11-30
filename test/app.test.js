@@ -210,3 +210,20 @@ test('find_job.job_id is a dynamic dropdown fed by list_jobs and job_type refres
   assert.strictEqual(jobId.required, true);
   assert.strictEqual(fields.find((f) => f.key === 'job_type').altersDynamicFields, true);
 });
+
+// With cleanInputData: false Zapier passes blank list rows through, so an
+// empty row in URLs or Output formats arrives as '' or null inside the array.
+test('batch_scrape drops blank rows from URLs and Output formats', async () => {
+  let body;
+  const scope = nock(BASE)
+    .post('/v1/batch', (b) => { body = b; return true; })
+    .reply(200, { job_id: 'b1', status: 'pending' });
+
+  await appTester(App.creates.batch_scrape.operation.perform, {
+    authData,
+    inputData: { urls: ['https://a.com', '', '  ', null, 'https://b.com'], formats: [''] },
+  });
+  scope.done();
+  assert.deepStrictEqual(body.urls, ['https://a.com', 'https://b.com']);
+  assert.strictEqual('formats' in body, false);
+});
