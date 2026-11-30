@@ -2,17 +2,10 @@
 
 const { request } = require('../lib/client');
 const samples = require('../lib/samples');
+const { JOB_TYPES } = require('../lib/job_types');
 
 // The API returns at most this many batch or crawl results per page.
 const MAX_PAGE_SIZE = 50;
-
-// One job-status endpoint per job type. Batch and crawl details are paginated.
-const JOB_TYPES = {
-  extract: { path: (id) => `/v1/extract/${id}`, paginated: false },
-  batch: { path: (id) => `/v1/batch/${id}`, paginated: true },
-  crawl: { path: (id) => `/v1/crawl/${id}`, paginated: true },
-  map: { path: (id) => `/v1/map/${id}`, paginated: false },
-};
 
 const perform = async (z, bundle) => {
   const input = bundle.inputData;
@@ -54,6 +47,7 @@ module.exports = {
         type: 'string',
         required: true,
         default: 'extract',
+        altersDynamicFields: true,
         choices: { extract: 'Extract', batch: 'Batch', crawl: 'Crawl', map: 'Map' },
       },
       {
@@ -61,7 +55,8 @@ module.exports = {
         label: 'Job ID',
         type: 'string',
         required: true,
-        helpText: 'The job ID returned when the job was created.',
+        dynamic: 'list_jobs.id.label',
+        helpText: 'Pick a recent job, or map the job ID returned when the job was created.',
       },
       {
         key: 'page',

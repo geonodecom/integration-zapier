@@ -185,6 +185,32 @@ test('job_completed performList backfills recent completed jobs', async () => {
   scope.done();
 });
 
+test('list_jobs (hidden) hits the list endpoint per job type and returns id + label', async () => {
+  assert.strictEqual(App.triggers.list_jobs.display.hidden, true);
+  for (const jobType of ['extract', 'batch', 'crawl', 'map']) {
+    const scope = nock(BASE)
+      .get(`/v1/${jobType}/jobs`)
+      .query({ page: 2, page_size: 25 })
+      .reply(200, { jobs: [{ job_id: 'j-1', status: 'completed', created_at: '2026-01-01' }], page: 2 });
+    const items = await appTester(App.triggers.list_jobs.operation.perform, {
+      authData,
+      inputData: { job_type: jobType },
+      meta: { page: 1 },
+    });
+    assert.strictEqual(items[0].id, 'j-1');
+    assert.match(items[0].label, new RegExp(`${jobType} · completed · 2026-01-01`));
+    scope.done();
+  }
+});
+
+test('find_job.job_id is a dynamic dropdown fed by list_jobs and job_type refreshes it', () => {
+  const fields = App.searches.find_job.operation.inputFields;
+  const jobId = fields.find((f) => f.key === 'job_id');
+  assert.strictEqual(jobId.dynamic, 'list_jobs.id.label');
+  assert.strictEqual(jobId.required, true);
+  assert.strictEqual(fields.find((f) => f.key === 'job_type').altersDynamicFields, true);
+});
+
 // With cleanInputData: false Zapier passes blank list rows through, so an
 // empty row in URLs or Output formats arrives as '' or null inside the array.
 test('batch_scrape drops blank rows from URLs and Output formats', async () => {

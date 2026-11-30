@@ -12,6 +12,7 @@ const crawlSite = require('./creates/crawl_site');
 const mapUrls = require('./creates/map_urls');
 const findJob = require('./searches/find_job');
 const jobCompleted = require('./triggers/job_completed');
+const listJobs = require('./triggers/list_jobs');
 
 module.exports = {
   version,
@@ -27,6 +28,7 @@ module.exports = {
 
   triggers: {
     [jobCompleted.key]: jobCompleted,
+    [listJobs.key]: listJobs,
   },
 
   searches: {
