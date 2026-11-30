@@ -7,6 +7,7 @@ The format is inspired by Keep a Changelog.
 ## [Unreleased]
 
 - The **Base URL** help text in the connection dialog links to the Geonode API docs.
+- The app sets `cleanInputData: false`, as Zapier's check D028 recommends, so Zapier no longer strips empty fields before the code runs. Requests to the API are unchanged: the code already drops empty values. Blank rows in **URLs** and **Output formats** are dropped too, so an empty row no longer reaches the API as an empty URL.
 
 ## [1.1.2] - 2026-11-27
 
