@@ -4,6 +4,10 @@ All notable changes to the Zapier integration will be documented in this file. E
 
 The format is inspired by Keep a Changelog.
 
+## [Unreleased]
+
+- The app sets `cleanInputData: false`, as Zapier's check D028 recommends, so Zapier no longer strips empty fields before the code runs. Requests to the API are unchanged: the code already drops empty values. Blank rows in **URLs** and **Output formats** are dropped too, so an empty row no longer reaches the API as an empty URL.
+
 ## [1.1.2] - 2026-11-27
 
 - **Find Job by ID** encodes the Job ID before putting it into the request path. Before, a value like `../webhooks` resolved to `/v1/webhooks`, and an ID with `?`, `#` or `/` broke the request. Real job IDs are UUIDs and are sent unchanged.

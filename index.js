@@ -17,6 +17,9 @@ module.exports = {
   version,
   platformVersion,
 
+  // Pass inputs as the user entered them; pruneEmpty drops empties per request.
+  flags: { cleanInputData: false },
+
   authentication,
 
   beforeRequest: [addApiKeyHeader, addClientHeader],
