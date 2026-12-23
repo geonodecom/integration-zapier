@@ -40,8 +40,7 @@ module.exports = {
   noun: 'Batch Job',
   display: {
     label: 'Extract URLs in Batch',
-    description:
-      'Starts one job that extracts many URLs and returns its job ID. It can also wait up to 25 seconds for the job to finish.',
+    description: 'Starts a job that extracts a list of URLs.',
   },
   operation: {
     inputFields: [
@@ -59,7 +58,7 @@ module.exports = {
         type: 'boolean',
         required: false,
         default: 'true',
-        helpText: 'If yes, invalid URLs are skipped and reported instead of failing the request.',
+        helpText: 'Skip invalid URLs instead of failing the step.',
       },
       outputFormatField(['markdown']),
       renderJsField,

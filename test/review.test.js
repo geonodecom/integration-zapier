@@ -59,7 +59,7 @@ const extractJob = {
     http_status: 200,
     duration_ms: 500,
     formats: ['markdown'],
-    proxy: { type: 'residential', country: null },
+    proxy: { type: 'datacenter', country: null },
     processing_mode: 'async',
     headers: null,
   },

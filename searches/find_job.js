@@ -37,7 +37,7 @@ module.exports = {
   noun: 'Job',
   display: {
     label: 'Find Job by ID',
-    description: 'Finds an extract, batch, crawl, or map job by its ID and returns its current status and result.',
+    description: 'Finds a job by ID and returns its status and result.',
   },
   operation: {
     inputFields: [
@@ -56,7 +56,7 @@ module.exports = {
         type: 'string',
         required: true,
         dynamic: 'list_jobs.id.label',
-        helpText: 'Pick a recent job, or map the job ID returned when the job was created.',
+        helpText: 'Pick a recent job or map a job ID.',
       },
       {
         key: 'page',
@@ -64,7 +64,7 @@ module.exports = {
         type: 'integer',
         required: false,
         default: '1',
-        helpText: 'For batch/crawl jobs: which page of per-URL/per-page results to return.',
+        helpText: 'Batch and crawl jobs: which page of results.',
       },
       {
         key: 'page_size',
@@ -72,7 +72,7 @@ module.exports = {
         type: 'integer',
         required: false,
         default: '10',
-        helpText: 'For batch/crawl jobs: how many results per page (max 50).',
+        helpText: 'Batch and crawl jobs: results per page (max 50).',
       },
     ],
     perform,

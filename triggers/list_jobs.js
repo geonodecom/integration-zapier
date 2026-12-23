@@ -30,7 +30,7 @@ module.exports = {
   noun: 'Job',
   display: {
     label: 'List Jobs',
-    description: 'Lists recent jobs of one type. Feeds the Job ID dropdown.',
+    description: 'Lists recent jobs for the Job ID dropdown.',
     hidden: true,
   },
   operation: {
