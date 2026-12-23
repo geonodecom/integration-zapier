@@ -43,8 +43,7 @@ module.exports = {
   noun: 'Crawl Job',
   display: {
     label: 'Crawl Site',
-    description:
-      'Crawls a site from a start URL, following links up to a depth and page limit. Returns the job ID, and can wait up to 25 seconds for the crawl to finish.',
+    description: 'Crawls a site from a start URL and returns the job.',
   },
   operation: {
     inputFields: [
@@ -62,7 +61,7 @@ module.exports = {
         type: 'integer',
         required: false,
         default: '2',
-        helpText: 'Maximum link depth from the seed URL (1 = seed page only).',
+        helpText: 'How many links deep to go (1 = start page only).',
       },
       {
         key: 'limit',

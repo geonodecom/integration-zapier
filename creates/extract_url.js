@@ -53,8 +53,7 @@ module.exports = {
   noun: 'Extraction',
   display: {
     label: 'Extract URL',
-    description:
-      'Gets the content of one web page as Markdown and/or HTML. Waits up to 20 seconds for the page by default, or starts a job in async mode.',
+    description: 'Gets one web page as Markdown or HTML.',
   },
   operation: {
     inputFields: [
@@ -75,8 +74,7 @@ module.exports = {
         required: false,
         default: 'sync',
         choices: { sync: 'Sync (wait for result)', async: 'Async (start a job)' },
-        helpText:
-          'Sync waits up to 20 seconds for the page; a slower page fails and is not charged. Async returns a job ID at once: use it for slow pages, with **Wait for completion** or the **Job Completed** trigger.',
+        helpText: 'Sync waits up to 20 seconds. Async returns a job ID at once, for slow pages.',
       },
       ...proxyFields,
       ...waitFields,

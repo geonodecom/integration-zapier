@@ -21,7 +21,7 @@ module.exports = {
   noun: 'Map',
   display: {
     label: 'Map URLs',
-    description: 'Discovers the URLs under a base URL from its sitemaps and light crawling.',
+    description: 'Lists the URLs of a site from its sitemaps and links.',
   },
   operation: {
     inputFields: [
@@ -38,7 +38,7 @@ module.exports = {
         label: 'Search filter',
         type: 'string',
         required: false,
-        helpText: 'Case-insensitive substring filter applied to discovered URLs.',
+        helpText: 'Keep only URLs that contain this text.',
       },
       {
         key: 'include_subdomains',
@@ -46,7 +46,7 @@ module.exports = {
         type: 'boolean',
         required: false,
         default: 'true',
-        helpText: 'Probe common sibling subdomains (docs, blog, help, …).',
+        helpText: 'Also check common subdomains such as docs and blog.',
       },
       {
         key: 'ignore_query_parameters',
@@ -54,7 +54,7 @@ module.exports = {
         type: 'boolean',
         required: false,
         default: 'true',
-        helpText: 'Strip query parameters when normalizing discovered URLs.',
+        helpText: 'Drop query parameters from the URLs.',
       },
     ],
     perform,

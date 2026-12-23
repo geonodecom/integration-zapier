@@ -6,6 +6,12 @@ The format is inspired by Keep a Changelog.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-23
+
+- Every request uses datacenter routing. The **Proxy type** field is removed from **Extract URL**, **Extract URLs in Batch** and **Crawl Site**; a value saved in an existing Zap is ignored. **Proxy country** still works.
+- The **API key** field in the connection dialog is masked.
+- Step descriptions and field help texts are shorter.
+
 ## [1.1.3] - 2026-11-30
 
 - The **Base URL** help text in the connection dialog links to the Geonode API docs.

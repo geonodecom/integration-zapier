@@ -110,8 +110,7 @@ module.exports = {
   noun: 'Completed Job',
   display: {
     label: 'Job Completed',
-    description:
-      'Triggers when an asynchronous extract, batch, or crawl job finishes, delivered instantly via webhook.',
+    description: 'Triggers when an extract, batch or crawl job finishes.',
   },
   operation: {
     type: 'hook',

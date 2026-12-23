@@ -22,12 +22,12 @@ test('pruneEmpty drops empties but keeps false and 0', () => {
   assert.deepStrictEqual(out, { a: 'x', f: ['v'], h: { n: 1 }, bool: false, zero: 0 });
 });
 
-test('buildProxy uppercases country and omits when empty', () => {
-  assert.deepStrictEqual(buildProxy({ proxy_country: 'us', proxy_type: 'datacenter' }), {
+test('buildProxy always sends datacenter and ignores a requested type', () => {
+  assert.deepStrictEqual(buildProxy({ proxy_country: 'us', proxy_type: 'residential' }), {
     country: 'US',
     type: 'datacenter',
   });
-  assert.strictEqual(buildProxy({}), undefined);
+  assert.deepStrictEqual(buildProxy({}), { type: 'datacenter' });
 });
 
 test('buildWaitConfig assembles only provided fields', () => {
