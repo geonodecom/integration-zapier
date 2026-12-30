@@ -6,6 +6,11 @@ The format is inspired by Keep a Changelog.
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-30
+
+- Same steps and behavior as 1.2.0. The major version is raised because 1.2.0 removed the **Proxy type** field and masked the **API key** field, which Zapier treats as breaking changes.
+- Zaps on 1.x versions are not moved automatically. Open each Zap, switch the Geonode steps to 2.0.0 and test them.
+
 ## [1.2.0] - 2026-12-23
 
 - Every request uses datacenter routing. The **Proxy type** field is removed from **Extract URL**, **Extract URLs in Batch** and **Crawl Site**; a value saved in an existing Zap is ignored. **Proxy country** still works.
